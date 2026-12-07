@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TRASED</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#14171c;--sf:#1b1f26;--ln:#2a303a;--tx:#e6e8eb;--mu:#8b93a0;--ac:#9fb1c8;--gd:#dfe5ee;color-scheme:dark}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{background:radial-gradient(120% 50% at 50% -8%,#1e2733 0,var(--bg) 62%) fixed;color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:calc(98px + env(safe-area-inset-bottom,0px))}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:disabled{opacity:.5}
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.snow i{position:absolute;top:-8px;border-radius:50%;background:#fff;opacity:.32;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(24px,105vh)}}
+@keyframes tw{from{opacity:.45}to{opacity:.95}}
+@media(prefers-reduced-motion:reduce){.snow{display:none}header::after,.bl{animation:none!important}}
+header{position:sticky;top:0;z-index:4;background:rgba(20,23,28,.92);backdrop-filter:blur(8px);padding:calc(18px + env(safe-area-inset-top,0px)) 18px 12px}
+header::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:8px;pointer-events:none;animation:tw 4s ease-in-out infinite alternate;background:radial-gradient(circle at 6px 4px,#9fb1c8 2.4px,transparent 3.2px) 0 0/84px 8px repeat-x,radial-gradient(circle at 34px 4px,#dfe5ee 2.4px,transparent 3.2px) 0 0/84px 8px repeat-x,radial-gradient(circle at 62px 4px,#7f96b4 2.4px,transparent 3.2px) 0 0/84px 8px repeat-x,linear-gradient(var(--ln),var(--ln)) 0 0/100% 1px no-repeat}
+.logo{font:italic 28px/1 Georgia,"Times New Roman",serif;letter-spacing:.04em}
+.logo small{display:block;font:12px system-ui,sans-serif;color:var(--mu);letter-spacing:0;margin-top:5px}
+.bb{position:absolute;right:14px;top:0;width:104px;height:48px;pointer-events:none}
+main{position:relative;z-index:1;padding:18px}
+h2{font:400 22px Georgia,serif;margin:6px 0 12px}
+h2::after{content:"❄";color:var(--ac);font-size:14px;margin-left:10px;opacity:.6}
+.lead{color:var(--mu);margin-bottom:14px}
+input,select{width:100%;background:var(--sf);border:1px solid var(--ln);border-radius:12px;color:var(--tx);font:inherit;padding:12px 14px}
+.row{display:flex;gap:8px;margin-bottom:12px}
+.chips{display:flex;gap:8px;overflow-x:auto;margin-bottom:10px;padding-bottom:2px}
+.chip{flex:none;padding:7px 14px;border:1px solid var(--ln);border-radius:20px;color:var(--mu);background:var(--sf)}
+.chip.on{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+.hero{position:relative;border:1px solid var(--ln);border-radius:20px;padding:20px 18px 18px;margin-bottom:18px;background:radial-gradient(circle at 92% 0,#2b3648 0,transparent 55%),linear-gradient(160deg,#1f252e,#171b21);overflow:hidden}
+.hero b{display:block;font:400 22px/1.25 Georgia,serif;margin-bottom:6px;padding-right:34px}
+.hero span{color:var(--mu);font-size:13px;display:block}
+.hero .q{font:italic 13px Georgia,serif;color:var(--ac);margin-top:10px}
+.fl{position:absolute;right:16px;top:12px;font-style:normal;color:var(--ac);opacity:.6;font-size:24px}
+.cd{margin-top:10px;font:italic 15px Georgia,serif;color:var(--gd)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:linear-gradient(180deg,#1f242c,#1a1e25);border:1px solid var(--ln);border-radius:16px;overflow:hidden;text-align:left;display:block;width:100%;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.card:active{transform:scale(.985)}
+.ph{aspect-ratio:3/4;background:#222831 center/cover;position:relative;display:flex;align-items:center;justify-content:center;color:var(--mu);font-size:12px}
+.ph::after{content:"";position:absolute;inset:auto 0 0 0;height:38%;background:linear-gradient(transparent,rgba(20,23,28,.6));pointer-events:none}
+.tag,.fav,.cnt{z-index:1}
+.tag{position:absolute;left:10px;top:10px;background:var(--tx);color:var(--bg);font-size:12px;padding:3px 10px;border-radius:12px}
+.tag.s{background:#444b57;color:var(--tx)}
+.fav{position:absolute;right:8px;top:8px;width:34px;height:34px;border-radius:50%;background:rgba(20,23,28,.65);font-size:18px}
+.fav.on{color:#e08a8a}
+.cnt{position:absolute;right:10px;bottom:10px;font-size:12px;background:rgba(20,23,28,.7);padding:2px 9px;border-radius:10px}
+.ci{padding:12px 13px 14px}
+.ci small{display:block;color:var(--mu);font-size:12px;margin-bottom:2px}
+.ci b{display:block;font-weight:600;font-size:14px}
+.ci em{display:block;font:italic 20px Georgia,serif;margin-top:8px}
+.chs{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chs span{border:1px solid var(--ln);border-radius:8px;padding:2px 8px;font-size:12px;color:var(--mu);display:inline-flex;align-items:center;gap:6px}
+.chs u{text-decoration:none}
+.bar{display:inline-flex;gap:2px}
+.bar i{width:6px;height:5px;border-radius:2px;background:#2d3540}
+.bar i.on{background:var(--ac)}
+.empty{color:var(--mu);padding:30px 0;text-align:center;grid-column:1/-1}
+nav{position:fixed;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:5;display:flex;gap:4px;padding:6px;background:rgba(27,31,38,.94);backdrop-filter:blur(10px);border:1px solid var(--ln);border-radius:24px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+nav button{flex:1;padding:8px 0 7px;color:var(--mu);font-size:12px;display:flex;flex-direction:column;align-items:center;gap:3px;border-radius:18px}
+nav button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{color:var(--tx);background:#262d38}
+.btn{display:block;width:100%;padding:13px;border-radius:14px;border:1px solid var(--ln);text-align:center;margin-top:8px}
+.btn.p{background:var(--tx);color:var(--bg);border-color:var(--tx);font-weight:600}
+.box{background:linear-gradient(180deg,#1f242c,#1b1f26);border:1px solid var(--ln);border-radius:16px;padding:15px;margin-bottom:14px}
+.box h3{font:400 18px Georgia,serif;margin-bottom:6px}
+.box ul{padding-left:18px;color:var(--mu)}
+.box li{margin:3px 0}
+.note{border:1px dashed #4a5566;border-radius:14px;padding:11px 13px;color:var(--mu);font-size:13px;margin:12px 0}
+.note b{color:var(--gd);font-weight:600}
+#m{position:fixed;inset:0;z-index:10;background:var(--bg);overflow-y:auto;display:none;padding-bottom:30px}
+#m.open{display:block}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}
+.gal div{flex:none;width:100%;aspect-ratio:3/4;scroll-snap-align:start;background:#222831 center/cover;display:flex;align-items:center;justify-content:center;color:var(--mu)}
+.x{position:fixed;right:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:11;width:38px;height:38px;border-radius:50%;background:rgba(20,23,28,.8);font-size:20px;display:none}
+#m.open~.x{display:block}
+.det{padding:16px 18px}
+.det h2{margin:0 0 2px}
+.det h2::after{content:none}
+.sub{color:var(--mu);font-size:13px}
+.pr{font:italic 26px Georgia,serif;margin:8px 0 10px}
+table{width:100%;border-collapse:collapse;margin:8px 0}
+td{padding:9px 0;border-bottom:1px solid var(--ln);vertical-align:middle}
+td:first-child{color:var(--mu);width:38%}
+.sz{display:inline-block;border:1px solid var(--ln);border-radius:8px;padding:1px 9px;margin:0 6px 4px 0}
+.ds{color:#c3c8d0;margin:6px 0 14px}
+.sec{font:400 18px Georgia,serif;margin:18px 0 4px}
+.ms{width:100%;max-width:340px;display:block;margin:6px auto 0}
+.ms text{text-anchor:middle;fill:var(--mu);font:11px system-ui,sans-serif;paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.ms .v{font:italic 19px Georgia,serif;fill:var(--tx)}
+.ms .s{text-anchor:start}
+.sh{stroke:var(--tx);stroke-width:1.6;fill:#222831;stroke-linejoin:round}
+.sh2{stroke:#5b6676;stroke-width:1.2;fill:none;stroke-linecap:round}
+.dl{stroke:var(--ac);stroke-width:1.4;fill:none}
+.wh{width:100%;max-width:330px;margin:10px auto 14px;display:block;filter:drop-shadow(0 10px 22px rgba(0,0,0,.5))}
+.wt{font:700 16px system-ui,sans-serif;fill:#14171c;text-anchor:middle}
+.wf{font:15px system-ui,sans-serif;fill:#5f6b7d;text-anchor:middle}
+.wc{font:italic 22px Georgia,serif;fill:#dfe5ee;text-anchor:middle}
+.bl{animation:tw 2.2s ease-in-out infinite alternate}
+.ticket{border:1.5px dashed var(--gd);border-radius:16px;padding:14px;text-align:center;margin-bottom:6px}
+.ticket small{color:var(--mu)}
+.ticket b{display:block;font:italic 34px Georgia,serif;color:var(--gd)}
+.ticket code{font:600 18px ui-monospace,monospace;letter-spacing:.1em}
+#cfw{position:fixed;inset:0;pointer-events:none;z-index:20;overflow:hidden}
+.cf{position:absolute;width:7px;height:11px;animation:cf 1.9s ease-out forwards}
+@keyframes cf{from{opacity:1;transform:translate(0,0) rotate(0)}to{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r))}}
+
+html{overscroll-behavior-y:none}
+body{background:radial-gradient(120% 40% at 50% 0,#1e2733 0,var(--bg) 70%) no-repeat,var(--bg)}
+header{backdrop-filter:none;background:#14171c}
+header::after{animation:none;background:radial-gradient(circle at 6px 4px,#9fb1c8 2.4px,transparent 3.2px) 0 0/84px 8px repeat-x,radial-gradient(circle at 34px 4px,#e6e8eb 2.4px,transparent 3.2px) 0 0/84px 8px repeat-x,radial-gradient(circle at 62px 4px,#7f96b4 2.4px,transparent 3.2px) 0 0/84px 8px repeat-x,linear-gradient(var(--ln),var(--ln)) 0 0/100% 1px no-repeat}
+nav{backdrop-filter:none;background:#1b1f26}
+.snow i{will-change:transform}
+#m{overscroll-behavior:contain}
+.ph{background-color:#1d222a}
+.hero .q{color:var(--mu)}
+.cd{display:inline-block;margin-top:12px;padding:4px 12px;border:1px solid var(--ln);border-radius:14px;font:13px system-ui,sans-serif;color:var(--tx);background:rgba(255,255,255,.04)}
+.sel{margin:8px 0 4px}
+.mw{display:flex;gap:14px;align-items:center;margin-top:10px}
+.mw .ms{flex:1 1 56%;max-width:220px;margin:0}
+.lg{flex:1 1 44%;display:grid}
+.lg div{display:grid;grid-template-columns:24px 1fr auto;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--ln)}
+.lg i{font:700 11px system-ui,sans-serif;width:22px;height:22px;border-radius:50%;background:var(--ac);color:#14171c;display:flex;align-items:center;justify-content:center}
+.lg span{color:var(--mu);font-size:13px}
+.lg b{font:italic 18px Georgia,serif;font-weight:400}
+.ms .bg{fill:var(--ac);stroke:none}
+.ms .bt{fill:#14171c;stroke:none;font:700 10px system-ui,sans-serif;text-anchor:middle}
+</style>
+</head>
+<body>
+<div class="snow" id="snow"></div>
+<header><div class="logo">TRASED<small>❄ оригинал, архив и новое</small></div>
+<svg class="bb" viewBox="0 0 120 50" aria-hidden="true"><path d="M20 0V16M62 0V30M102 0V21" stroke="#3a4350"/><circle cx="20" cy="22" r="6" fill="#7f96b4"/><circle cx="17.5" cy="19.5" r="1.6" fill="#fff" opacity=".45"/><circle cx="62" cy="37" r="7.5" fill="#dfe5ee"/><circle cx="59" cy="34" r="1.8" fill="#fff" opacity=".45"/><circle cx="102" cy="27" r="6" fill="#9fb1c8"/><circle cx="99.5" cy="24.5" r="1.6" fill="#fff" opacity=".45"/></svg></header>
+<main id="v"></main>
+<div id="m"></div><button class="x" id="mx" aria-label="Закрыть">×</button><div id="cfw"></div>
+<nav id="nav"></nav>
+<script id="demo-photos">var DP={};</script>
+<script>
+/* ===== НАСТРОЙКИ ===== */
+const CONFIG={
+  sheetUrl:"https://docs.google.com/spreadsheets/d/1qp_RLcVBOPW8BM1hN3_GxW2ZCvMIdlYy_E3qplttIEU/export?format=csv&gid=0",   // ссылка на таблицу товаров
+  sheetFallback:["https://docs.google.com/spreadsheets/d/1qp_RLcVBOPW8BM1hN3_GxW2ZCvMIdlYy_E3qplttIEU/gviz/tq?tqx=out:csv&headers=1"],
+  api:"https://trased-bot.lldlva.workers.dev/api",                   // ссылка на Google Apps Script для промокодов (позже)
+  seller:"sg_dynynymyn",
+  channel:"trasedOF",
+  reviews:"otztrased",
+  avito:"https://www.avito.ru/brands/67421a43ee20917978623d3610c03d34?src=sharing",
+  guidePrice:399,
+  shipFrom:"Кронштадт (Санкт-Петербург)",
+  newHours:72               // сколько часов вещь считается новинкой
+};
+const DEMO=(()=>{const ago=h=>new Date(Date.now()-h*36e5).toISOString();return[
+ {id:"20",title:"Лёгкая куртка",category:"Куртки",kind:"новое",size:"L, XL, 2XL",color:"Black, тёмно-синий",condition:"10/10",price:"3809",measures:"L: Длина 65, Ширина 59, Рукав 66\nXL: Длина 66, Ширина 60, Рукав 68\n2XL: Длина 68, Ширина 64, Рукав 70",photos:"@jk1 @jk2 @jk3",post:"https://t.me/trasedOF/222",status:"в наличии",origin:"Китай",date:ago(30),note:"Black: L, XL, 2XL. Тёмно-синяя: L, XL",desc:"Новая лёгкая куртка с капюшоном: глянцевая стёжка, жёлтые акценты на молниях и шнурках, внутренние карманы. Есть в чёрном и тёмно-синем цвете."},
+ {id:"19",title:"Трусы Number (N)ibe type",category:"Бельё",kind:"новое",size:"S, M",color:"Белый, серый, чёрный",condition:"10/10",price:"900",measures:"S: Пояс 34, Длина 32\nM: Пояс 36, Длина 33",photos:"@uw",post:"https://t.me/trasedOF/213",status:"в наличии",origin:"Китай",date:ago(24*9),note:"Новые, не ношеные. Цена за штуку",desc:"Новые, не ношеные трусы Number (N)ibe type, удлинённая модель. Цена указана за штуку, набором выгоднее."},
+ {id:"18",title:"Худи",category:"Кофты",kind:"оригинал",size:"M",color:"",condition:"9/10",price:"3390",measures:"M: Длина 62, Ширина 50.5, Рукав 56",photos:"",post:"",status:"в наличии",origin:"",date:ago(24*8),note:"",desc:"Худи с капюшоном. Заготовка: заменится данными из вашего поста."},
+ {id:"17",title:"Шорты",category:"Шорты",kind:"оригинал",size:"S, M",color:"",condition:"8/10",price:"2490",measures:"S: Талия 38, Длина 47, Низ 29\nM: Талия 40, Длина 48, Низ 30",photos:"",post:"",status:"в наличии",origin:"",date:ago(24*7),note:"",desc:"Шорты. Заготовка: заменится данными из вашего поста."},
+ {id:"16",title:"Зипка",category:"Кофты",kind:"оригинал",size:"M, L",color:"",condition:"8/10",price:"3990",measures:"M: Длина 63, Ширина 55, Рукав 60\nL: Длина 65, Ширина 58, Рукав 62",photos:"",post:"",status:"в наличии",origin:"",date:ago(24*6),note:"",desc:"Зипка на молнии с капюшоном. Заготовка: заменится данными из вашего поста."},
+ {id:"15",title:"Козырёк",category:"Аксессуары",kind:"оригинал",size:"One size",color:"",condition:"9/10",price:"1490",photos:"",post:"",status:"в наличии",origin:"",date:ago(24*5),note:"",desc:"Козырёк. Заготовка: заменится данными из вашего поста."},
+ {id:"1",title:"True Religion Ricky",brand:"True Religion",category:"Джинсы",kind:"оригинал",size:"W32 L34",color:"Светло-голубой",condition:"8/10",price:"11990",measures:"Талия 40, Длина 104, Низ 20",photos:"@ricky",post:"",status:"в наличии",origin:"США",date:ago(24*12),note:"Лёгкие потёртости по низу",desc:"Винтажные джинсы True Religion Ricky, прямой крой (straight). Классика нулевых, отлично подойдут на каждый день."},
+ {id:"2",title:"Levi's 527",brand:"Levi's",category:"Джинсы",kind:"оригинал",size:"W32 L32",color:"Тёмно-синий",condition:"9/10",price:"8990",measures:"Талия 42, Длина 102, Низ 23",photos:"@l527a",post:"",status:"в наличии",origin:"США",date:ago(24*13),note:"",desc:"Тёмные Levi's 527, крой bootcut. Крутые винтажные джинсы, отлично подойдут под кроссовки и ботинки."},
+ {id:"3",title:"True Religion Joey",brand:"True Religion",category:"Джинсы",kind:"архив",size:"W31 L32",color:"Голубой",condition:"7/10",price:"13490",measures:"Талия 39, Длина 99, Низ 24.5",photos:"@joey",post:"",status:"в наличии",origin:"США",date:ago(24*14),note:"Потёртый низ, как задумано",desc:"True Religion Joey с фирменными карманами, клёш. Крутые винтажные джинсы с характером."},
+ {id:"4",title:"Levi's 527",brand:"Levi's",category:"Джинсы",kind:"оригинал",size:"W34 L32",color:"Голубой",condition:"8/10",price:"8490",measures:"Талия 44, Длина 104, Низ 22.5",photos:"@l527b",post:"",status:"в наличии",origin:"США",date:ago(24*15),note:"",desc:"Levi's 527 в светлой потёртой стирке, bootcut. Классика, которая всегда в моде."}
+]})();
+
+const tg=window.Telegram&&Telegram.WebApp;
+if(tg){try{tg.ready();tg.expand();tg.setHeaderColor("#14171c");tg.setBackgroundColor("#14171c");tg.disableVerticalSwipes&&tg.disableVerticalSwipes()}catch(e){}}
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=n=>(+n).toLocaleString("ru-RU")+" ₽";
+let items=[],view="catalog",cat="Все",kind="",q="",sort="new",favs=[];
+try{favs=JSON.parse(localStorage.getItem("trased_favs")||"[]")}catch(e){}
+const saveFavs=()=>{try{localStorage.setItem("trased_favs",JSON.stringify(favs))}catch(e){}};
+
+function openLink(u){
+  u=String(u||"");if(!/^https:\/\//.test(u))return;
+  if(/^https:\/\/t\.me\//.test(u)&&tg&&tg.openTelegramLink)tg.openTelegramLink(u);
+  else if(tg&&tg.openLink)tg.openLink(u);else window.open(u,"_blank");
+}
+const tgMsg=t=>openLink("https://t.me/"+CONFIG.seller+"?text="+encodeURIComponent(t));
+function parseCSV(t){
+  const rows=[];let r=[],c="",inq=false;
+  for(let i=0;i<t.length;i++){const ch=t[i];
+    if(inq){if(ch=='"'){if(t[i+1]=='"'){c+='"';i++}else inq=false}else c+=ch}
+    else if(ch=='"')inq=true;
+    else if(ch==","){r.push(c);c=""}
+    else if(ch=="\n"){r.push(c);rows.push(r);r=[];c=""}
+    else if(ch!="\r")c+=ch}
+  if(c||r.length){r.push(c);rows.push(r)}
+  const h=rows.shift().map(x=>x.trim().toLowerCase());
+  return rows.filter(x=>x.some(Boolean)).map(x=>{const o={};h.forEach((k,i)=>o[k]=(x[i]||"").trim());return o});
+}
+const sold=i=>/продан|sold/i.test(i.status);
+const photos=i=>(i.photos||"").split(/[|\s]+/).filter(Boolean).map(p=>p[0]=="@"?((window.DP&&DP[p.slice(1)])||""):p).filter(Boolean);
+function pd(s){if(!s)return null;s=String(s).trim();const m=s.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})(?:\s+(\d{1,2}):(\d{2}))?/);if(m)return new Date(+m[3],m[2]-1,+m[1],+(m[4]||0),+(m[5]||0));const d=new Date(s);return isNaN(d)?null:d}
+const isNew=i=>{if(sold(i))return false;const d=pd(i.date);return d?(Date.now()-d)<CONFIG.newHours*36e5:/да|yes|1/i.test(i.new||"")};
+const bar=n=>`<span class="bar">${Array.from({length:10},(_,k)=>`<i${k<n?' class="on"':""}></i>`).join("")}</span>`;
+const condLabel=sc=>!sc?"":sc>=9?"отличное":sc>=7?"хорошее":"удовлетворительное";
+
+let failed=false;
+async function load(){
+  if(!CONFIG.sheetUrl){items=DEMO;return}
+  for(const u of [CONFIG.sheetUrl].concat(CONFIG.sheetFallback||[])){
+    try{const r=await fetch(u);if(!r.ok)continue;const t=await r.text();if(!/title/i.test(t.slice(0,600)))continue;items=parseCSV(t).filter(i=>i.title);return}catch(e){}
+  }
+  failed=true;items=[];
+}
+function list(){
+  let a=items.filter(i=>view=="sold"?sold(i):view=="favs"?favs.includes(i.id):!sold(i));
+  if(view=="catalog"&&cat!="Все")a=a.filter(i=>i.category==cat);
+  if(view=="catalog"&&kind)a=a.filter(i=>(i.kind||"").toLowerCase()==kind.toLowerCase());
+  if(q)a=a.filter(i=>(i.title+" "+i.brand+" "+i.size).toLowerCase().includes(q.toLowerCase()));
+  if(sort=="lo")a.sort((x,y)=>x.price-y.price);
+  if(sort=="hi")a.sort((x,y)=>y.price-x.price);
+  if(sort=="new")a.sort((x,y)=>((pd(y.date)||0)-(pd(x.date)||0))||((+y.id||0)-(+x.id||0)));
+  return a;
+}
+function cardHTML(i){
+  const ps=photos(i),p=ps[0],sc=Math.round(parseFloat(i.condition)||0);
+  return `<div class="card" data-id="${esc(i.id)}"><div class="ph" style="${p?`background-image:url('${esc(p)}')`:""}">${p?"":"нет фото"}
+  ${sold(i)?'<span class="tag s">продано</span>':isNew(i)?'<span class="tag">новинка</span>':""}
+  <button class="fav ${favs.includes(i.id)?"on":""}" data-fav="${esc(i.id)}" aria-label="В избранное">${favs.includes(i.id)?"♥":"♡"}</button>
+  ${ps.length>1?`<span class="cnt">${ps.length} фото</span>`:""}</div>
+  <div class="ci"><small>${esc([i.brand,i.kind].filter(Boolean).join(" · "))}</small><b>${esc(i.title)}</b>
+  <div class="chs">${i.size?`<span>${esc(i.size)}</span>`:""}${sc?`<span>${bar(sc)}<u>${sc}/10</u></span>`:""}</div><em>${money(i.price)}</em></div></div>`;
+}
+
+/* ===== схемы замеров ===== */
+const bd=(x,y,l)=>`<circle class="bg" cx="${x}" cy="${y}" r="8"/><text class="bt" x="${x}" y="${y+3.5}">${l}</text>`;
+const HL=(a,b,y,l)=>`<path class="dl" d="M${a} ${y}H${b}M${a} ${y-5}V${y+5}M${b} ${y-5}V${y+5}"/>`+bd((a+b)/2,y,l);
+const VL=(x,a,b,l)=>`<path class="dl" d="M${x} ${a}V${b}M${x-5} ${a}H${x+5}M${x-5} ${b}H${x+5}"/>`+bd(x,(a+b)/2,l);
+const SL=(x1,y1,x2,y2,l)=>`<path class="dl" d="M${x1} ${y1}L${x2} ${y2}"/>`+bd((x1+x2)/2,(y1+y2)/2,l);
+const KEYS=[[/длин/i,"length"],[/ширин|груд|подмыш|пог/i,"chest"],[/рукав/i,"sleeve"],[/плеч/i,"shoulders"],[/талия|пояс/i,"waist"],[/низ|штанин/i,"hem"],[/стельк/i,"insole"]];
+const LEG={pants:[["waist","Талия ½"],["length","Длина"],["hem","Низ"]],shorts:[["waist","Талия ½"],["length","Длина"],["hem","Низ"]],boxer:[["waist","Пояс"],["length","Длина"]],jacket:[["length","Длина"],["chest","Ширина"],["sleeve","Рукав"],["shoulders","Плечи"]],top:[["length","Длина"],["chest","Ширина"],["sleeve","Рукав"],["shoulders","Плечи"]],shoe:[["insole","Стелька"]]};
+const fmt=v=>String(v).replace(".",",");
+function parseMeasures(s){
+  const out={};
+  String(s||"").split(/\n/).forEach(line=>{
+    line=line.trim();if(!line)return;
+    const m=line.match(/^([^:]{1,12}):\s*(.+)$/),sz=m?m[1].trim().toUpperCase():"*",rest=m?m[2]:line,o={};
+    rest.split(/;|,(?=\s*\D)/).forEach(p=>{
+      const mm=p.trim().match(/^(.+?)\s*[-–:=]?\s*(\d+(?:[.,]\d+)?)$/);if(!mm)return;
+      const k=KEYS.find(x=>x[0].test(mm[1]));if(k)o[k[1]]=mm[2].replace(",",".")});
+    out[sz]=Object.assign(out[sz]||{},o)});
+  return out}
+function measOf(i,sz){
+  const base={waist:i.waist,length:i.length,hem:i.hem,chest:i.chest,shoulders:i.shoulders,sleeve:i.sleeve,insole:i.insole},mm=parseMeasures(i.measures);
+  const o=mm[String(sz||"").toUpperCase()]||mm["*"]||{};
+  const r={};Object.keys(base).forEach(k=>{if(o[k]||base[k])r[k]=o[k]||base[k]});return r}
+function ptype(i){const c=((i.category||"")+" "+(i.title||"")).toLowerCase();
+  if(/трус|боксер|бель|brief|boxer/.test(c))return"boxer";
+  if(/шорт|short/.test(c))return"shorts";
+  if(/джинс|брюк|штан|jean|pants/.test(c))return"pants";
+  if(/куртк|jacket|бомбер|ветровк|пухов|пальто|coat/.test(c))return"jacket";
+  if(/кофт|худи|свитш|толстов|свитер|футбол|рубаш|зипк|hood|sweat|shirt|tee/.test(c))return"top";
+  if(/обув|кроссов|ботин|сапог|sneaker|shoe/.test(c))return"shoe";
+  return""}
+const pp=(ko,ho,hi,ki)=>{const m=x=>300-x;return `M92 20C${ko-6} 90 ${ko} 150 ${ko} 195C${ko} 240 ${ho+10} 290 ${ho} 320L${hi} 320C${hi+2} 280 ${ki} 240 ${ki} 195L150 135L${m(ki)} 195C${m(ki)} 240 ${m(hi+2)} 280 ${m(hi)} 320L${m(ho)} 320C${m(ho+10)} 290 ${m(ko)} 240 ${m(ko)} 195C${m(ko)} 150 ${m(ko-6)} 90 208 20Z`};
+/* контуры сняты с фото клёш-джинс и куртки */
+const PF="M92 20C88 45 84 75 80 103C77 135 75 155 74 171C72 200 70 222 68.5 240C65 275 63 300 61 320L144 320C141 280 140 210 140 175L150 131L160 175C160 210 159 280 156 320L239 320C237 300 235 275 231.5 240C230 222 228 200 226 171C225 155 223 135 220 103C216 75 212 45 208 20Z";
+const JP="M151 13C140 13 125 22 116 36C110 48 109 70 110 82C111 90 113 95 115 99L74 119C56 128 44 136 39 142C26 152 16 175 9 199C6 215 7 225 8 236C9 255 11 268 13 278C15 290 17 298 18 307L16 326L48 327L54 304L61 306H241L248 304L254 327L286 326L284 307C285 298 287 290 289 278C291 268 293 255 294 236C295 225 296 215 293 199C286 175 276 152 263 142C258 136 246 128 228 119L187 99C189 95 191 90 192 82C193 70 192 48 186 36C177 22 162 13 151 13Z";
+function drawing(t,i,L){
+  const txt=(i.title||"")+" "+(i.desc||"")+" "+(i.fit||"");
+  const flare=/bootcut|клеш|клёш|flare|буткат/i.test(txt),hood=/худи|зипк|hood|капюшон/i.test(txt),zip=/зипк|zip|молни/i.test(txt);
+  const D=(k,f)=>L[k]?f(L[k]):"";
+  if(t=="pants"){
+    const a=flare?61:90,b=flare?144:142;
+    return{h:366,b:`<g transform="translate(0 16)"><path class="sh" d="${flare?PF:pp(94,90,142,144)}"/><path class="sh2" d="M92 40H208M150 40V100M98 42C100 66 116 74 134 70M202 42C200 66 184 74 166 70M${a+3} 311H${b-2}M${302-b} 311H${299-a}"/>${D("waist",l=>HL(92,208,4,l))}${D("length",l=>VL(268,20,320,l))}${D("hem",l=>HL(a,b,336,l))}</g>`}}
+  if(t=="shorts")return{h:240,b:`<g transform="translate(0 16)"><path class="sh" d="M92 20C93 60 92 120 90 170L142 170L150 105L158 170L210 170C208 120 207 60 208 20Z"/><path class="sh2" d="M92 40H208M150 40V80M98 42C100 66 116 74 134 70M202 42C200 66 184 74 166 70"/>${D("waist",l=>HL(92,208,4,l))}${D("length",l=>VL(236,20,170,l))}${D("hem",l=>HL(90,142,186,l))}</g>`};
+  if(t=="boxer")return{h:190,b:`<g transform="translate(0 16)"><path class="sh" d="M92 20C90 50 88 85 88 135L146 135C147 118 148 105 150 95C152 105 153 118 154 135L212 135C212 85 210 50 208 20Z"/><path class="sh2" d="M91 40H209"/><path class="sh2" d="M95 30H205" stroke-dasharray="2 4"/>${D("waist",l=>HL(92,208,4,l))}${D("length",l=>VL(236,20,135,l))}</g>`};
+  if(t=="shoe")return{h:360,b:`<g transform="translate(0 16)"><path class="sh" d="M150 20C190 20 205 60 200 110C196 160 190 200 192 250C194 300 170 330 148 330C122 330 108 300 112 250C114 205 104 170 100 120C96 60 112 20 150 20Z"/><path class="sh2" d="M114 262Q150 286 190 262M102 116Q150 96 199 116"/>${D("insole",l=>VL(236,20,330,l))}</g>`};
+  if(t=="top"&&!hood)return{h:320,b:`<path class="sh" d="M120 24L60 50L22 240L52 252L86 130L88 290H212L214 130L248 252L278 240L240 50L180 24Q150 44 120 24Z"/><path class="sh2" d="M126 28Q150 62 174 28M88 270H212"/>${D("length",l=>VL(130,28,290,l))}${D("chest",l=>HL(86,214,140,l))}${D("sleeve",l=>SL(68,62,37,246,l))}${D("shoulders",l=>HL(60,240,50,l))}`};
+  let det=`<path class="sh2" d="M122 60C122 34 136 22 151 22C166 22 180 34 180 60C180 74 168 82 151 84C134 82 122 74 122 60ZM62 150C58 200 56 260 54 304M240 150C244 200 246 260 248 304M64 296H238M17 314H50M285 314H252"/>`;
+  if(t=="jacket")det+=`<path class="sh2" d="M152 84V306M72 158H230M68 226H234M10 200L57 207M12 252L56 258M292 200L245 207M290 252L246 258M95 222L97 272M207 222L205 272"/>`;
+  else if(zip)det+=`<path class="sh2" d="M152 84V306M95 230L97 280M207 230L205 280"/>`;
+  else det+=`<path class="sh2" d="M100 236H202L214 286H88ZM140 86V122M162 86V122"/>`;
+  return{h:340,b:`<path class="sh" d="${JP}"/>${det}${D("length",l=>VL(122,99,306,l))}${D("chest",l=>HL(68,234,186,l))}${D("sleeve",l=>SL(66,124,33,320,l))}${D("shoulders",l=>HL(74,228,119,l))}`};
+}
+function mzHTML(i,sz){
+  const t=ptype(i);if(!t)return"";
+  const m=measOf(i,sz),keys=(LEG[t]||[]).filter(k=>m[k[0]]);
+  if(!keys.length)return`<p class="lead">Замеры этого размера уточняйте в личных сообщениях.</p>`;
+  const L={};keys.forEach((k,n)=>L[k[0]]="ABCD"[n]);
+  const g=drawing(t,i,L);
+  return `<div class="mw"><svg class="ms" viewBox="0 0 300 ${g.h}">${g.b}</svg><div class="lg">${keys.map(k=>`<div><i>${L[k[0]]}</i><span>${k[1]}</span><b>${esc(fmt(m[k[0]]))}</b></div>`).join("")}</div></div>`;
+}
+
+/* ===== колесо фортуны ===== */
+function wheelSVG(){
+  const P=(a,r)=>[180+r*Math.sin(a),180-r*Math.cos(a)].map(n=>n.toFixed(1)).join(" ");
+  let s="",bl="";
+  for(let k=0;k<20;k++){
+    const a1=k*18*Math.PI/180,a2=(k+1)*18*Math.PI/180,c=k*18+9;
+    s+=`<path d="M180 180L${P(a1,148)}A148 148 0 0 1 ${P(a2,148)}Z" fill="${k==0?"url(#gd)":k%2?"#222933":"#2b3441"}" stroke="#14171c" stroke-width="2"/>`;
+    s+=k==0?`<text class="wt" transform="rotate(9 180 180)" x="180" y="72">−5%</text>`:`<text class="wf" transform="rotate(${c} 180 180)" x="180" y="66">❄</text>`;
+    const q=k*18*Math.PI/180;
+    bl+=`<circle class="bl" cx="${(180+162*Math.sin(q)).toFixed(1)}" cy="${(180-162*Math.cos(q)).toFixed(1)}" r="3.4" fill="${["#9fb1c8","#dfe5ee","#7f96b4","#e6e8eb"][k%4]}" style="animation-delay:${(k%5)*.4}s"/>`;
+  }
+  return `<svg class="wh" viewBox="0 0 360 360"><defs><linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2f5f9"/><stop offset="1" stop-color="#aab6c8"/></linearGradient></defs><circle cx="180" cy="180" r="174" fill="#1b1f26" stroke="#2f3744" stroke-width="2"/>${bl}<g id="wg" style="transform-origin:180px 180px">${s}</g><circle cx="180" cy="180" r="40" fill="#14171c" stroke="#dfe5ee" stroke-width="2"/><circle cx="180" cy="180" r="32" fill="none" stroke="#2f3744"/><text class="wc" x="180" y="187">NY</text><path d="M168 2H192L180 34Z" fill="#dfe5ee" stroke="#14171c" stroke-width="2"/></svg>`;
+}
+const WK="trased_spin";
+function resHTML(r){
+  return r.win?`<div class="ticket"><small>${r.pending?"У вас уже есть неиспользованный код":"Ваша скидка"}</small><b>−5%</b><code>${esc(r.code)}</code></div>
+  <div class="note">Промокод одноразовый. Коды колеса между собой не суммируются, на заказ применяется один. Суммируется только со скидкой <b>3% за отзыв</b>. Отправьте код продавцу при заказе.</div>
+  <button class="btn p" data-sendcode="${esc(r.code)}">Отправить код продавцу</button><button class="btn" data-copy="${esc(r.code)}">Скопировать код</button>`
+  :`<div class="box"><h3>${r.already?"Сегодня вы уже крутили":"В этот раз без скидки"}</h3><p class="lead" style="margin:0">Попробуйте завтра, шанс есть каждый день.</p></div>`;
+}
+function confetti(){
+  const w=$("#cfw"),cl=["#dfe5ee","#9fb1c8","#e6e8eb"];
+  w.innerHTML=Array.from({length:34},()=>`<i class="cf" style="left:50%;top:38%;background:${cl[Math.random()*3|0]};--x:${(Math.random()*360-180).toFixed(0)}px;--y:${(Math.random()*420-60).toFixed(0)}px;--r:${(Math.random()*720-360).toFixed(0)}deg"></i>`).join("");
+  setTimeout(()=>w.innerHTML="",2200);
+}
+function openWheel(){
+  let st=null;try{st=JSON.parse(localStorage.getItem(WK))}catch(e){}
+  const used=!CONFIG.api&&st&&st.d==new Date().toDateString();
+  $("#m").innerHTML=`<div class="det" style="text-align:center;padding-top:62px"><h2>Новогоднее колесо фортуны</h2><p class="lead">Раз в день: шанс выиграть скидку 5% равен 5%.</p>${wheelSVG()}<div id="wr2">${used?resHTML(st):'<button class="btn p" id="sp">Крутить колесо</button>'}</div>
+  <div class="note" style="text-align:left">За отзыв о покупке даём <b>−3%</b> по одноразовому промокоду. Это единственная скидка, которая суммируется со скидкой из колеса.</div></div>`;
+  showM();
+  const b=$("#sp");if(b)b.onclick=spin;
+}
+async function roll(){
+  const u=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user,uid=u?String(u.id):"web",name=u?(u.username||u.first_name||""):"";
+  if(CONFIG.api){
+    try{const r=await fetch(CONFIG.api+"?action=spin&uid="+encodeURIComponent(uid)+"&name="+encodeURIComponent(name));const j=await r.json();return j.error?{error:j.error}:j}
+    catch(e){return{error:"net"}}
+  }
+  const win=Math.random()<.05;return{win,code:win?"NY5-"+Math.random().toString(36).slice(2,7).toUpperCase():""};
+}
+async function spin(){
+  const b=$("#sp");b.disabled=true;b.textContent="Крутится…";
+  const r=await roll();
+  if(r.error){$("#wr2").innerHTML=`<div class="box"><h3>Не получилось</h3><p class="lead" style="margin:0">${r.error=="open_in_telegram"?"Откройте магазин в Telegram, чтобы крутить колесо.":"Нет связи с сервером. Попробуйте позже."}</p></div>`;return}
+  const k=r.win?0:1+Math.floor(Math.random()*19),g=$("#wg");
+  if(r.already||r.pending){$("#wr2").innerHTML=resHTML(r);return}
+  g.style.transition="transform 5s cubic-bezier(.12,.6,.1,1)";g.style.transform=`rotate(${360*6-(k*18+9)+(Math.random()*10-5)}deg)`;
+  setTimeout(()=>{const s={d:new Date().toDateString(),win:r.win,code:r.code};
+    try{localStorage.setItem(WK,JSON.stringify(s))}catch(e){}
+    $("#wr2").innerHTML=resHTML(s);if(r.win)confetti()},5200);
+}
+
+/* ===== экраны ===== */
+function heroHTML(){
+  const d=new Date(),n=items.filter(i=>!sold(i)).length;let cd="";
+  if(d.getMonth()>=10){const k=Math.ceil((new Date(d.getFullYear()+1,0,1)-d)/864e5),m=k%10,h=k%100;cd=`<div class="cd">❄ До Нового года ${k} ${m==1&&h!=11?"день":m>1&&m<5&&(h<12||h>14)?"дня":"дней"}</div>`}
+  return `<div class="hero"><i class="fl">❄</i><b>Проверенные вещи из США и Китая</b><span>В наличии: ${n}. Отправка из Кронштадта, заказ до 19:00 уезжает в тот же день.</span><div class="q">“One man’s trash is another man’s treasure”</div>${cd}<button class="btn" data-wheel style="margin-top:14px">Крутить новогоднее колесо</button></div>`}
+function render(){const y=scrollY;render0();scrollTo(0,y)}
+function render0(){
+  const v=$("#v");
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.v==view));
+  if(view=="info"){
+    v.innerHTML=`<h2>Доставка и оплата</h2>
+    <div class="box"><ul><li>Отправка из города: ${esc(CONFIG.shipFrom)}</li><li>Заказ до 19:00 стараемся отправить в тот же день</li><li>Отправляем: СДЭК, Яндекс Доставка, Авито Доставка, Озон Доставка</li><li>Оплата: полная предоплата</li><li>Обмен на другой размер возможен, если у вещи несколько размеров. Доставку туда и обратно оплачивает покупатель, поэтому выбирайте внимательно</li><li>Возим оригинал, архив и новые вещи</li></ul></div>
+    <h2>Скидки</h2>
+    <div class="box"><ul><li>−3% за отзыв: после отзыва выдаём одноразовый промокод</li><li>−5% из колеса фортуны: одноразовый промокод, шанс 5% раз в день</li><li>Суммируются только эти две скидки. Несколько кодов колеса на один заказ применить нельзя</li></ul>
+    <button class="btn" data-wheel>Крутить колесо</button><button class="btn" data-open="https://t.me/${CONFIG.reviews}">Отзывы покупателей</button></div>
+    <h2>Гайд</h2>
+    <div class="box"><h3>Гайд по заказам из-за границы</h3>
+    <ul><li>5 проверенных карго США — Россия</li><li>3 карго по Европе (Великобритания, Германия)</li><li>2 карго Китай — РФ</li><li>Обменник рублей на юани, пополнение Alipay</li><li>Гайды: таможня, Alipay, выкуп, поиск карго</li><li>Виза для россиян, награды за активность</li></ul>
+    <button class="btn p" id="guide">Купить гайд · ${money(CONFIG.guidePrice)} (первый месяц)</button></div>
+    <h2>Связь</h2>
+    <div class="box"><button class="btn" data-open="https://t.me/${CONFIG.seller}" style="margin:0 0 8px">Написать @${esc(CONFIG.seller)}</button>
+    <button class="btn" data-open="https://t.me/${CONFIG.channel}" style="margin:0 0 8px">Канал в Telegram</button>
+    <button class="btn" data-open="${esc(CONFIG.avito)}" style="margin:0">Мы на Авито</button></div>`;
+    return;
+  }
+  const act=items.filter(i=>!sold(i)),cats=["Все",...new Set(act.map(i=>i.category).filter(Boolean))],kinds=[...new Set(act.map(i=>i.kind).filter(Boolean))];
+  const title={catalog:"Каталог",favs:"Избранное",sold:"Продано"}[view];
+  v.innerHTML=(view=="catalog"?heroHTML():"")+`<h2>${title}</h2>`+
+  `<div class="row"><input id="q" placeholder="Поиск по названию или размеру" value="${esc(q)}"><select id="so" style="width:auto"><option value="new"${sort=="new"?" selected":""}>Новые</option><option value="lo"${sort=="lo"?" selected":""}>Дешевле</option><option value="hi"${sort=="hi"?" selected":""}>Дороже</option></select></div>`+
+  (view=="catalog"?`<div class="chips">${cats.map(c=>`<button class="chip ${c==cat?"on":""}" data-cat="${esc(c)}">${esc(c)}</button>`).join("")}</div>`+
+  (kinds.length?`<div class="chips"><button class="chip ${kind==""?"on":""}" data-kind="">Все типы</button>${kinds.map(c=>`<button class="chip ${c==kind?"on":""}" data-kind="${esc(c)}">${esc(c)}</button>`).join("")}</div>`:""):"")+
+  `<div class="grid" id="g" style="margin-top:6px"></div>`;
+  fillGrid();
+  $("#q").oninput=e=>{q=e.target.value;fillGrid()};
+  $("#so").onchange=e=>{sort=e.target.value;fillGrid()};
+}
+function fillGrid(){
+  const a=list();
+  $("#g").innerHTML=a.length?a.map(cardHTML).join(""):`<p class="empty">${view=="favs"?"Нажмите ♡ на вещи, и она появится здесь.":(failed?"Не удалось загрузить каталог. Попробуйте позже.":"Ничего не найдено.")}</p>`;
+}
+let cur=null;
+function openItem(id){
+  const i=items.find(x=>x.id==id);if(!i)return;cur=i;
+  const ph=photos(i),sc=Math.round(parseFloat(i.condition)||0),lab=condLabel(sc);
+  const sz=(i.size||"").split(/\s*,\s*/).filter(Boolean);
+  const rows=[["Размер",sz.map(s=>`<span class="sz">${esc(s)}</span>`).join("")],["Тип",esc(i.kind)],["Бренд",esc(i.brand)],["Цвет",esc(i.color)],["Откуда",esc(i.origin)],["Состояние",sc?`${bar(sc)} &nbsp;${sc}/10 · ${lab}`:""],["Особенности",esc(i.note)]].filter(r=>r[1]);
+  const hasM=ptype(i)&&(i.measures||i.waist||i.length||i.hem||i.chest||i.sleeve||i.shoulders||i.insole);
+  const desc=i.desc||`${i.title}${i.kind?", "+i.kind:""}. ${lab?"Состояние: "+lab+". ":""}Подробности и дополнительные фото уточняйте в личных сообщениях.`;
+  const sub=[i.brand,isNew(i)?"новинка":""].filter(Boolean).join(" · ");
+  $("#m").innerHTML=`<div class="gal">${ph.length?ph.map(p=>`<div style="background-image:url('${esc(p)}')"></div>`).join(""):"<div>нет фото</div>"}</div>
+  <div class="det"><h2>${esc(i.title)}</h2>${sub?`<div class="sub">${esc(sub)}</div>`:""}<div class="pr">${money(i.price)}</div>
+  <table>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("")}</table>
+  <div class="sec">Описание</div><p class="ds">${esc(desc)}</p>
+  <div class="note"><b>−3% за отзыв</b> и <b>−5% из колеса</b> суммируются. Промокоды одноразовые, код колеса на один заказ можно применить только один.</div>
+  ${hasM?`<div class="sec">Замеры, см</div>${sz.length>1?`<select id="szs" class="sel">${sz.map(s=>`<option>${esc(s)}</option>`).join("")}</select>`:""}<div id="mz">${mzHTML(i,sz[0])}</div>`:""}
+  <div class="note">Отправляем СДЭК, Яндекс Доставкой, Авито Доставкой и Озон Доставкой. Оплата: полная предоплата.${sz.length>1?" Обмен на другой размер возможен, доставку туда и обратно оплачивает покупатель, поэтому выбирайте внимательно.":""}</div>
+  ${sold(i)?'<p class="lead">Эта вещь уже продана.</p>':`<button class="btn p" id="wr">Написать продавцу</button>`}
+  ${i.post?`<button class="btn" data-open="${esc(i.post)}">Пост в канале</button>`:""}
+  <button class="btn" id="fv">${favs.includes(i.id)?"Убрать из избранного":"В избранное"}</button></div>`;
+  showM();
+  const w=$("#wr");if(w)w.onclick=()=>tgMsg("Привет. Заинтересовал этот товар: "+(i.post||i.title));
+  $("#fv").onclick=()=>{toggleFav(i.id);$("#fv").textContent=favs.includes(i.id)?"Убрать из избранного":"В избранное"};
+}
+function toggleFav(id){favs=favs.includes(id)?favs.filter(x=>x!=id):[...favs,id];saveFavs();if($("#g"))fillGrid()}
+function showM(){$("#m").classList.add("open");$("#m").scrollTop=0;document.body.style.overflow="hidden";try{tg.BackButton.show()}catch(e){}}
+function closeItem(){$("#m").classList.remove("open");document.body.style.overflow="";$("#cfw").innerHTML="";try{tg.BackButton.hide()}catch(e){}}
+
+document.addEventListener("click",e=>{
+  const f=e.target.closest("[data-fav]");if(f){e.stopPropagation();toggleFav(f.dataset.fav);return}
+  const c=e.target.closest(".card");if(c){openItem(c.dataset.id);return}
+  const ch=e.target.closest("[data-cat]");if(ch){cat=ch.dataset.cat;render();return}
+  const kd=e.target.closest("[data-kind]");if(kd){kind=kd.dataset.kind;render();return}
+  const o=e.target.closest("[data-open]");if(o){openLink(o.dataset.open);return}
+  if(e.target.closest("[data-wheel]")){openWheel();return}
+  const sc=e.target.closest("[data-sendcode]");if(sc){tgMsg("Привет. Выиграл скидку 5% в новогоднем колесе. Код: "+sc.dataset.sendcode);return}
+  const cp=e.target.closest("[data-copy]");if(cp){try{navigator.clipboard.writeText(cp.dataset.copy);cp.textContent="Скопировано"}catch(err){}return}
+  if(e.target.id=="guide")tgMsg("Привет. Интересует гайд по заказам из-за границы ("+CONFIG.guidePrice+" ₽)");
+});
+$("#mx").onclick=closeItem;
+try{tg.BackButton.onClick(closeItem)}catch(e){}
+document.addEventListener("keydown",e=>{if(e.key=="Escape")closeItem()});
+document.addEventListener("change",e=>{if(e.target.id=="szs"&&cur)$("#mz").innerHTML=mzHTML(cur,e.target.value)});
+const IC={catalog:'<svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/></svg>',favs:'<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>',sold:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></svg>',info:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 11v5M12 8v.01"/></svg>'};
+$("#nav").innerHTML=[["catalog","Каталог"],["favs","Избранное"],["sold","Продано"],["info","Инфо"]].map(a=>`<button data-v="${a[0]}">${IC[a[0]]}${a[1]}</button>`).join("");
+$("#nav").onclick=e=>{const b=e.target.closest("button");if(b){view=b.dataset.v;closeItem();render();scrollTo(0,0)}};
+$("#snow").innerHTML=Array.from({length:30},()=>{const z=2+Math.random()*2.5;return `<i style="left:${Math.random()*100}%;width:${z}px;height:${z}px;animation-duration:${8+Math.random()*10}s;animation-delay:-${Math.random()*15}s"></i>`}).join("");
+load().then(render);
+</script>
+</body>
+</html>
