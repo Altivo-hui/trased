@@ -127,9 +127,55 @@ nav{backdrop-filter:none;background:#1b1f26}
 .lg b{font:italic 18px Georgia,serif;font-weight:400}
 .ms .bg{fill:var(--ac);stroke:none}
 .ms .bt{fill:#14171c;stroke:none;font:700 10px system-ui,sans-serif;text-anchor:middle}
+
+.ci b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+.ci b.lng{-webkit-mask-image:linear-gradient(to bottom,#000 60%,rgba(0,0,0,.3));mask-image:linear-gradient(to bottom,#000 60%,rgba(0,0,0,.3))}
+.ci small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chs span{max-width:100%;min-width:0}
+.chs .cb{flex:1 1 100%}
+.bar{flex:1 1 auto;min-width:0}
+.bar i{flex:1 1 0;width:auto;min-width:2px;max-width:7px}
+.wt{font-size:14px}
+.snow b{position:absolute;top:-24px;color:#fff;opacity:.3;font-weight:400;animation:fall2 linear infinite}
+.snow s{display:block;text-decoration:none;animation:sway ease-in-out infinite alternate}
+@keyframes fall2{to{transform:translateY(110vh)}}
+@keyframes sway{from{transform:translateX(-14px) rotate(-20deg)}to{transform:translateX(14px) rotate(20deg)}}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.4)}100%{transform:scale(1)}}
+@keyframes sheet{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes swing{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+.anim .card{animation:up .5s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--i,0)*55ms)}
+#m.open{animation:sheet .3s ease-out}
+.fade{animation:fadein .35s}
+.fav.pop{animation:pop .35s}
+.hero{animation:fadein .6s}
+.btn:active{transform:scale(.98)}
+.chip{transition:background .2s,color .2s}
+.bb{transform-origin:50% 0;animation:swing 4s ease-in-out infinite alternate}
+.hero b{padding-right:58px}
+.ft{position:absolute;right:16px;top:14px;width:40px;height:54px;overflow:visible}
+.ft path{fill:none;stroke:#9fb1c8;stroke-width:5;stroke-linejoin:round;opacity:.85}
+.ft circle{fill:#e6e8eb;animation:tw 1.8s ease-in-out infinite alternate}
+.ft circle:nth-of-type(2){animation-delay:.5s;fill:#9fb1c8}
+.ft circle:nth-of-type(3){animation-delay:1s}
+#splash{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:radial-gradient(90% 60% at 50% 35%,#1f2938 0,#14171c 70%);transition:opacity .6s ease}
+#splash.out{opacity:0;pointer-events:none}
+#splash svg{width:120px;height:170px;overflow:visible}
+.tr{fill:none;stroke:#dfe5ee;stroke-width:1.8;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.5s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.sb{fill:#e6e8eb;opacity:0;transform-box:fill-box;transform-origin:center;animation:bpop .45s ease forwards,tw 1.6s ease-in-out infinite alternate}
+@keyframes bpop{from{opacity:0;transform:scale(0)}to{opacity:1;transform:scale(1)}}
+.sl{font:italic 34px Georgia,serif;letter-spacing:.06em;opacity:0;animation:fadein .8s ease .5s forwards}
+.ss{color:var(--mu);font-size:13px;opacity:0;animation:fadein .8s ease .9s forwards}
+.sp{width:120px;height:2px;background:#222a35;border-radius:2px;overflow:hidden;margin-top:6px}
+.sp i{display:block;height:100%;width:100%;background:var(--ac);transform:translateX(-100%);animation:ld 1.7s ease forwards}
+@keyframes ld{to{transform:none}}
+@media(prefers-reduced-motion:reduce){#splash{display:none}.anim .card,#m.open,.fade,.hero,.bb,.fav.pop{animation:none!important}}
 </style>
 </head>
 <body>
+<div id="splash"><svg viewBox="0 0 120 170" aria-hidden="true"><path class="tr" pathLength="1" d="M60 14L36 58H48L26 96H40L16 138H104L80 96H94L72 58H84Z"/><path class="tr" pathLength="1" d="M54 138V152H66V138"/><path class="sb" d="M60 -2l3 6.4 7 .9-5.1 4.9 1.3 7L60 17.8l-6.2 3.4 1.3-7L50 9.3l7-.9z" style="animation-delay:1.3s,2.2s"/><circle class="sb" cx="52" cy="68" r="4.5" style="animation-delay:1.1s,2s"/><circle class="sb" cx="70" cy="88" r="4.5" style="animation-delay:1.25s,2.3s"/><circle class="sb" cx="42" cy="112" r="4.5" style="animation-delay:1.4s,2.1s"/><circle class="sb" cx="76" cy="120" r="4.5" style="animation-delay:1.55s,2.4s"/><circle class="sb" cx="30" cy="132" r="4" style="animation-delay:1.7s,2.2s"/><circle class="sb" cx="92" cy="132" r="4" style="animation-delay:1.8s,2.5s"/></svg><div class="sl">TRASED</div><div class="ss">С наступающим Новым годом</div><div class="sp"><i></i></div></div>
 <div class="snow" id="snow"></div>
 <header><div class="logo">TRASED<small>❄ оригинал, архив и новое</small></div>
 <svg class="bb" viewBox="0 0 120 50" aria-hidden="true"><path d="M20 0V16M62 0V30M102 0V21" stroke="#3a4350"/><circle cx="20" cy="22" r="6" fill="#7f96b4"/><circle cx="17.5" cy="19.5" r="1.6" fill="#fff" opacity=".45"/><circle cx="62" cy="37" r="7.5" fill="#dfe5ee"/><circle cx="59" cy="34" r="1.8" fill="#fff" opacity=".45"/><circle cx="102" cy="27" r="6" fill="#9fb1c8"/><circle cx="99.5" cy="24.5" r="1.6" fill="#fff" opacity=".45"/></svg></header>
@@ -216,14 +262,14 @@ function list(){
   if(sort=="new")a.sort((x,y)=>((pd(y.date)||0)-(pd(x.date)||0))||((+y.id||0)-(+x.id||0)));
   return a;
 }
-function cardHTML(i){
+function cardHTML(i,n){
   const ps=photos(i),p=ps[0],sc=Math.round(parseFloat(i.condition)||0);
-  return `<div class="card" data-id="${esc(i.id)}"><div class="ph" style="${p?`background-image:url('${esc(p)}')`:""}">${p?"":"нет фото"}
+  return `<div class="card" data-id="${esc(i.id)}" style="--i:${Math.min(n||0,9)}"><div class="ph" style="${p?`background-image:url('${esc(p)}')`:""}">${p?"":"нет фото"}
   ${sold(i)?'<span class="tag s">продано</span>':isNew(i)?'<span class="tag">новинка</span>':""}
   <button class="fav ${favs.includes(i.id)?"on":""}" data-fav="${esc(i.id)}" aria-label="В избранное">${favs.includes(i.id)?"♥":"♡"}</button>
   ${ps.length>1?`<span class="cnt">${ps.length} фото</span>`:""}</div>
-  <div class="ci"><small>${esc([i.brand,i.kind].filter(Boolean).join(" · "))}</small><b>${esc(i.title)}</b>
-  <div class="chs">${i.size?`<span>${esc(i.size)}</span>`:""}${sc?`<span>${bar(sc)}<u>${sc}/10</u></span>`:""}</div><em>${money(i.price)}</em></div></div>`;
+  <div class="ci"><small>${esc([i.brand,i.kind].filter(Boolean).join(" · "))}</small><b class="${(i.title||"").length>40?"lng":""}">${esc(i.title)}</b>
+  <div class="chs">${i.size?`<span>${esc(i.size)}</span>`:""}${sc?`<span class="cb">${bar(sc)}<u>${sc}/10</u></span>`:""}</div><em>${money(i.price)}</em></div></div>`;
 }
 
 /* ===== схемы замеров ===== */
@@ -233,6 +279,7 @@ const VL=(x,a,b,l)=>`<path class="dl" d="M${x} ${a}V${b}M${x-5} ${a}H${x+5}M${x-
 const SL=(x1,y1,x2,y2,l)=>`<path class="dl" d="M${x1} ${y1}L${x2} ${y2}"/>`+bd((x1+x2)/2,(y1+y2)/2,l);
 const KEYS=[[/длин/i,"length"],[/ширин|груд|подмыш|пог/i,"chest"],[/рукав/i,"sleeve"],[/плеч/i,"shoulders"],[/талия|пояс/i,"waist"],[/низ|штанин/i,"hem"],[/стельк/i,"insole"]];
 const LEG={pants:[["waist","Талия ½"],["length","Длина"],["hem","Низ"]],shorts:[["waist","Талия ½"],["length","Длина"],["hem","Низ"]],boxer:[["waist","Пояс"],["length","Длина"]],jacket:[["length","Длина"],["chest","Ширина"],["sleeve","Рукав"],["shoulders","Плечи"]],top:[["length","Длина"],["chest","Ширина"],["sleeve","Рукав"],["shoulders","Плечи"]],shoe:[["insole","Стелька"]]};
+LEG.tee=LEG.top;
 const fmt=v=>String(v).replace(".",",");
 function parseMeasures(s){
   const out={};
@@ -252,6 +299,7 @@ function ptype(i){const c=((i.category||"")+" "+(i.title||"")).toLowerCase();
   if(/трус|боксер|бель|brief|boxer/.test(c))return"boxer";
   if(/шорт|short/.test(c))return"shorts";
   if(/джинс|брюк|штан|jean|pants/.test(c))return"pants";
+  if(/футболк|t-?shirt|майк/.test(c))return"tee";
   if(/куртк|jacket|бомбер|ветровк|пухов|пальто|coat/.test(c))return"jacket";
   if(/кофт|худи|свитш|толстов|свитер|футбол|рубаш|зипк|hood|sweat|shirt|tee/.test(c))return"top";
   if(/обув|кроссов|ботин|сапог|sneaker|shoe/.test(c))return"shoe";
@@ -259,17 +307,19 @@ function ptype(i){const c=((i.category||"")+" "+(i.title||"")).toLowerCase();
 const pp=(ko,ho,hi,ki)=>{const m=x=>300-x;return `M92 20C${ko-6} 90 ${ko} 150 ${ko} 195C${ko} 240 ${ho+10} 290 ${ho} 320L${hi} 320C${hi+2} 280 ${ki} 240 ${ki} 195L150 135L${m(ki)} 195C${m(ki)} 240 ${m(hi+2)} 280 ${m(hi)} 320L${m(ho)} 320C${m(ho+10)} 290 ${m(ko)} 240 ${m(ko)} 195C${m(ko)} 150 ${m(ko-6)} 90 208 20Z`};
 /* контуры сняты с фото клёш-джинс и куртки */
 const PF="M92 20C88 45 84 75 80 103C77 135 75 155 74 171C72 200 70 222 68.5 240C65 275 63 300 61 320L144 320C141 280 140 210 140 175L150 131L160 175C160 210 159 280 156 320L239 320C237 300 235 275 231.5 240C230 222 228 200 226 171C225 155 223 135 220 103C216 75 212 45 208 20Z";
+const PS="M92 20C87 40 82 65 80 82C77 105 76 118 76 130C75 150 74 165 74 178C73 200 73 215 73 226C72 250 72 262 72 274C72 292 72 305 72 320L141 320C140 290 139 260 139.5 235C140 205 140 190 142 170C144 148 147 128 150 112C153 128 156 148 158 170C160 190 160 205 160.5 235C161 260 160 290 159 320L228 320C228 305 228 292 228 274C228 262 228 250 227 226C227 215 227 200 226 178C226 165 226 150 224 130C224 118 223 105 220 82C218 65 213 40 208 20Z";
 const JP="M151 13C140 13 125 22 116 36C110 48 109 70 110 82C111 90 113 95 115 99L74 119C56 128 44 136 39 142C26 152 16 175 9 199C6 215 7 225 8 236C9 255 11 268 13 278C15 290 17 298 18 307L16 326L48 327L54 304L61 306H241L248 304L254 327L286 326L284 307C285 298 287 290 289 278C291 268 293 255 294 236C295 225 296 215 293 199C286 175 276 152 263 142C258 136 246 128 228 119L187 99C189 95 191 90 192 82C193 70 192 48 186 36C177 22 162 13 151 13Z";
 function drawing(t,i,L){
   const txt=(i.title||"")+" "+(i.desc||"")+" "+(i.fit||"");
   const flare=/bootcut|клеш|клёш|flare|буткат/i.test(txt),hood=/худи|зипк|hood|капюшон/i.test(txt),zip=/зипк|zip|молни/i.test(txt);
   const D=(k,f)=>L[k]?f(L[k]):"";
   if(t=="pants"){
-    const a=flare?61:90,b=flare?144:142;
-    return{h:366,b:`<g transform="translate(0 16)"><path class="sh" d="${flare?PF:pp(94,90,142,144)}"/><path class="sh2" d="M92 40H208M150 40V100M98 42C100 66 116 74 134 70M202 42C200 66 184 74 166 70M${a+3} 311H${b-2}M${302-b} 311H${299-a}"/>${D("waist",l=>HL(92,208,4,l))}${D("length",l=>VL(268,20,320,l))}${D("hem",l=>HL(a,b,336,l))}</g>`}}
+    const a=flare?61:72,b=flare?144:141;
+    return{h:366,b:`<g transform="translate(0 16)"><path class="sh" d="${flare?PF:PS}"/><path class="sh2" d="M92 40H208M150 40V100M98 42C100 66 116 74 134 70M202 42C200 66 184 74 166 70M${a+3} 311H${b-2}M${302-b} 311H${299-a}"/>${D("waist",l=>HL(92,208,4,l))}${D("length",l=>VL(268,20,320,l))}${D("hem",l=>HL(a,b,336,l))}</g>`}}
   if(t=="shorts")return{h:240,b:`<g transform="translate(0 16)"><path class="sh" d="M92 20C93 60 92 120 90 170L142 170L150 105L158 170L210 170C208 120 207 60 208 20Z"/><path class="sh2" d="M92 40H208M150 40V80M98 42C100 66 116 74 134 70M202 42C200 66 184 74 166 70"/>${D("waist",l=>HL(92,208,4,l))}${D("length",l=>VL(236,20,170,l))}${D("hem",l=>HL(90,142,186,l))}</g>`};
   if(t=="boxer")return{h:190,b:`<g transform="translate(0 16)"><path class="sh" d="M92 20C90 50 88 85 88 135L146 135C147 118 148 105 150 95C152 105 153 118 154 135L212 135C212 85 210 50 208 20Z"/><path class="sh2" d="M91 40H209"/><path class="sh2" d="M95 30H205" stroke-dasharray="2 4"/>${D("waist",l=>HL(92,208,4,l))}${D("length",l=>VL(236,20,135,l))}</g>`};
   if(t=="shoe")return{h:360,b:`<g transform="translate(0 16)"><path class="sh" d="M150 20C190 20 205 60 200 110C196 160 190 200 192 250C194 300 170 330 148 330C122 330 108 300 112 250C114 205 104 170 100 120C96 60 112 20 150 20Z"/><path class="sh2" d="M114 262Q150 286 190 262M102 116Q150 96 199 116"/>${D("insole",l=>VL(236,20,330,l))}</g>`};
+  if(t=="tee")return{h:300,b:`<path class="sh" d="M118 26L68 44L22 108L58 134L86 112L88 282H212L214 112L242 134L278 108L232 44L182 26Q150 56 118 26Z"/><path class="sh2" d="M124 30Q150 66 176 30M88 272H212M34 112L62 132M266 112L238 132"/>${D("length",l=>VL(104,26,282,l))}${D("chest",l=>HL(88,212,134,l))}${D("sleeve",l=>SL(72,52,38,118,l))}${D("shoulders",l=>HL(68,232,40,l))}`};
   if(t=="top"&&!hood)return{h:320,b:`<path class="sh" d="M120 24L60 50L22 240L52 252L86 130L88 290H212L214 130L248 252L278 240L240 50L180 24Q150 44 120 24Z"/><path class="sh2" d="M126 28Q150 62 174 28M88 270H212"/>${D("length",l=>VL(130,28,290,l))}${D("chest",l=>HL(86,214,140,l))}${D("sleeve",l=>SL(68,62,37,246,l))}${D("shoulders",l=>HL(60,240,50,l))}`};
   let det=`<path class="sh2" d="M122 60C122 34 136 22 151 22C166 22 180 34 180 60C180 74 168 82 151 84C134 82 122 74 122 60ZM62 150C58 200 56 260 54 304M240 150C244 200 246 260 248 304M64 296H238M17 314H50M285 314H252"/>`;
   if(t=="jacket")det+=`<path class="sh2" d="M152 84V306M72 158H230M68 226H234M10 200L57 207M12 252L56 258M292 200L245 207M290 252L246 258M95 222L97 272M207 222L205 272"/>`;
@@ -287,21 +337,22 @@ function mzHTML(i,sz){
 }
 
 /* ===== колесо фортуны ===== */
+const WN=24,WPRIZE={0:5,8:3,16:7};
 function wheelSVG(){
-  const P=(a,r)=>[180+r*Math.sin(a),180-r*Math.cos(a)].map(n=>n.toFixed(1)).join(" ");
+  const P=(a,r)=>[180+r*Math.sin(a),180-r*Math.cos(a)].map(n=>n.toFixed(1)).join(" "),S=360/WN;
   let s="",bl="";
-  for(let k=0;k<20;k++){
-    const a1=k*18*Math.PI/180,a2=(k+1)*18*Math.PI/180,c=k*18+9;
-    s+=`<path d="M180 180L${P(a1,148)}A148 148 0 0 1 ${P(a2,148)}Z" fill="${k==0?"url(#gd)":k%2?"#222933":"#2b3441"}" stroke="#14171c" stroke-width="2"/>`;
-    s+=k==0?`<text class="wt" transform="rotate(9 180 180)" x="180" y="72">−5%</text>`:`<text class="wf" transform="rotate(${c} 180 180)" x="180" y="66">❄</text>`;
-    const q=k*18*Math.PI/180;
-    bl+=`<circle class="bl" cx="${(180+162*Math.sin(q)).toFixed(1)}" cy="${(180-162*Math.cos(q)).toFixed(1)}" r="3.4" fill="${["#9fb1c8","#dfe5ee","#7f96b4","#e6e8eb"][k%4]}" style="animation-delay:${(k%5)*.4}s"/>`;
+  for(let k=0;k<WN;k++){
+    const a1=k*S*Math.PI/180,a2=(k+1)*S*Math.PI/180,c=k*S+S/2,w=WPRIZE[k];
+    s+=`<path d="M180 180L${P(a1,148)}A148 148 0 0 1 ${P(a2,148)}Z" fill="${w?"url(#gd)":k%2?"#222933":"#2b3441"}" stroke="#14171c" stroke-width="2"/>`;
+    s+=w?`<text class="wt" transform="rotate(${c} 180 180)" x="180" y="74">−${w}%</text>`:`<text class="wf" transform="rotate(${c} 180 180)" x="180" y="66">❄</text>`;
+    const q=k*S*Math.PI/180;
+    bl+=`<circle class="bl" cx="${(180+162*Math.sin(q)).toFixed(1)}" cy="${(180-162*Math.cos(q)).toFixed(1)}" r="3.2" fill="${["#9fb1c8","#dfe5ee","#7f96b4","#e6e8eb"][k%4]}" style="animation-delay:${(k%5)*.4}s"/>`;
   }
   return `<svg class="wh" viewBox="0 0 360 360"><defs><linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2f5f9"/><stop offset="1" stop-color="#aab6c8"/></linearGradient></defs><circle cx="180" cy="180" r="174" fill="#1b1f26" stroke="#2f3744" stroke-width="2"/>${bl}<g id="wg" style="transform-origin:180px 180px">${s}</g><circle cx="180" cy="180" r="40" fill="#14171c" stroke="#dfe5ee" stroke-width="2"/><circle cx="180" cy="180" r="32" fill="none" stroke="#2f3744"/><text class="wc" x="180" y="187">NY</text><path d="M168 2H192L180 34Z" fill="#dfe5ee" stroke="#14171c" stroke-width="2"/></svg>`;
 }
 const WK="trased_spin";
 function resHTML(r){
-  return r.win?`<div class="ticket"><small>${r.pending?"У вас уже есть неиспользованный код":"Ваша скидка"}</small><b>−5%</b><code>${esc(r.code)}</code></div>
+  return r.win?`<div class="ticket"><small>${r.pending?"У вас уже есть неиспользованный код":"Ваша скидка"}</small><b>−${r.pct||5}%</b><code>${esc(r.code)}</code></div>
   <div class="note">Промокод одноразовый. Коды колеса между собой не суммируются, на заказ применяется один. Суммируется только со скидкой <b>3% за отзыв</b>. Отправьте код продавцу при заказе.</div>
   <button class="btn p" data-sendcode="${esc(r.code)}">Отправить код продавцу</button><button class="btn" data-copy="${esc(r.code)}">Скопировать код</button>`
   :`<div class="box"><h3>${r.already?"Сегодня вы уже крутили":"В этот раз без скидки"}</h3><p class="lead" style="margin:0">Попробуйте завтра, шанс есть каждый день.</p></div>`;
@@ -314,7 +365,7 @@ function confetti(){
 function openWheel(){
   let st=null;try{st=JSON.parse(localStorage.getItem(WK))}catch(e){}
   const used=!CONFIG.api&&st&&st.d==new Date().toDateString();
-  $("#m").innerHTML=`<div class="det" style="text-align:center;padding-top:62px"><h2>Новогоднее колесо фортуны</h2><p class="lead">Раз в день: шанс выиграть скидку 5% равен 5%.</p>${wheelSVG()}<div id="wr2">${used?resHTML(st):'<button class="btn p" id="sp">Крутить колесо</button>'}</div>
+  $("#m").innerHTML=`<div class="det" style="text-align:center;padding-top:62px"><h2>Новогоднее колесо фортуны</h2><p class="lead">Раз в день. Общий шанс выиграть скидку около 6%: −3%, −5% или −7%.</p>${wheelSVG()}<div id="wr2">${used?resHTML(st):'<button class="btn p" id="sp">Крутить колесо</button>'}</div>
   <div class="note" style="text-align:left">За отзыв о покупке даём <b>−3%</b> по одноразовому промокоду. Это единственная скидка, которая суммируется со скидкой из колеса.</div></div>`;
   showM();
   const b=$("#sp");if(b)b.onclick=spin;
@@ -325,16 +376,18 @@ async function roll(){
     try{const r=await fetch(CONFIG.api+"?action=spin&uid="+encodeURIComponent(uid)+"&name="+encodeURIComponent(name));const j=await r.json();return j.error?{error:j.error}:j}
     catch(e){return{error:"net"}}
   }
-  const win=Math.random()<.05;return{win,code:win?"NY5-"+Math.random().toString(36).slice(2,7).toUpperCase():""};
+  const x=Math.random(),pct=x<.03?3:x<.05?5:x<.06?7:0;return{win:pct>0,pct,code:pct?"NY"+pct+"-"+Math.random().toString(36).slice(2,7).toUpperCase():""};
 }
 async function spin(){
   const b=$("#sp");b.disabled=true;b.textContent="Крутится…";
   const r=await roll();
   if(r.error){$("#wr2").innerHTML=`<div class="box"><h3>Не получилось</h3><p class="lead" style="margin:0">${r.error=="open_in_telegram"?"Откройте магазин в Telegram, чтобы крутить колесо.":"Нет связи с сервером. Попробуйте позже."}</p></div>`;return}
-  const k=r.win?0:1+Math.floor(Math.random()*19),g=$("#wg");
+  const pct=r.win?(r.pct||5):0,g=$("#wg");
   if(r.already||r.pending){$("#wr2").innerHTML=resHTML(r);return}
-  g.style.transition="transform 5s cubic-bezier(.12,.6,.1,1)";g.style.transform=`rotate(${360*6-(k*18+9)+(Math.random()*10-5)}deg)`;
-  setTimeout(()=>{const s={d:new Date().toDateString(),win:r.win,code:r.code};
+  const losing=Array.from({length:WN},(_,x)=>x).filter(x=>!(x in WPRIZE));
+  const k=r.win?Number(Object.keys(WPRIZE).find(x=>WPRIZE[x]==pct)||0):losing[Math.random()*losing.length|0];
+  g.style.transition="transform 5s cubic-bezier(.12,.6,.1,1)";g.style.transform=`rotate(${360*6-(k*360/WN+180/WN)+(Math.random()*8-4)}deg)`;
+  setTimeout(()=>{const s={d:new Date().toDateString(),win:r.win,code:r.code,pct};
     try{localStorage.setItem(WK,JSON.stringify(s))}catch(e){}
     $("#wr2").innerHTML=resHTML(s);if(r.win)confetti()},5200);
 }
@@ -343,16 +396,17 @@ async function spin(){
 function heroHTML(){
   const d=new Date(),n=items.filter(i=>!sold(i)).length;let cd="";
   if(d.getMonth()>=10){const k=Math.ceil((new Date(d.getFullYear()+1,0,1)-d)/864e5),m=k%10,h=k%100;cd=`<div class="cd">❄ До Нового года ${k} ${m==1&&h!=11?"день":m>1&&m<5&&(h<12||h>14)?"дня":"дней"}</div>`}
-  return `<div class="hero"><i class="fl">❄</i><b>Проверенные вещи из США и Китая</b><span>В наличии: ${n}. Отправка из Кронштадта, заказ до 19:00 уезжает в тот же день.</span><div class="q">“One man’s trash is another man’s treasure”</div>${cd}<button class="btn" data-wheel style="margin-top:14px">Крутить новогоднее колесо</button></div>`}
+  return `<div class="hero"><svg class="ft" viewBox="0 0 120 160" aria-hidden="true"><path d="M60 14L36 58H48L26 96H40L16 138H104L80 96H94L72 58H84Z"/><path d="M54 138V152H66V138"/><circle cx="54" cy="66" r="5"/><circle cx="74" cy="104" r="5"/><circle cx="44" cy="120" r="5"/><circle cx="66" cy="86" r="4.5"/></svg><b>Проверенные вещи из США и Китая</b><span>В наличии: ${n}. Отправка из Кронштадта, заказ до 19:00 уезжает в тот же день.</span><div class="q">“One man’s trash is another man’s treasure”</div>${cd}<button class="btn" data-wheel style="margin-top:14px">Крутить новогоднее колесо</button></div>`}
 function render(){const y=scrollY;render0();scrollTo(0,y)}
 function render0(){
   const v=$("#v");
+  const an=animNext;animNext=false;v.classList.remove("fade");if(an){void v.offsetWidth;v.classList.add("fade")}
   document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.v==view));
   if(view=="info"){
     v.innerHTML=`<h2>Доставка и оплата</h2>
     <div class="box"><ul><li>Отправка из города: ${esc(CONFIG.shipFrom)}</li><li>Заказ до 19:00 стараемся отправить в тот же день</li><li>Отправляем: СДЭК, Яндекс Доставка, Авито Доставка, Озон Доставка</li><li>Оплата: полная предоплата</li><li>Обмен на другой размер возможен, если у вещи несколько размеров. Доставку туда и обратно оплачивает покупатель, поэтому выбирайте внимательно</li><li>Возим оригинал, архив и новые вещи</li></ul></div>
     <h2>Скидки</h2>
-    <div class="box"><ul><li>−3% за отзыв: после отзыва выдаём одноразовый промокод</li><li>−5% из колеса фортуны: одноразовый промокод, шанс 5% раз в день</li><li>Суммируются только эти две скидки. Несколько кодов колеса на один заказ применить нельзя</li></ul>
+    <div class="box"><ul><li>−3% за отзыв: после отзыва выдаём одноразовый промокод</li><li>−3%, −5% или −7% из колеса фортуны: одноразовый промокод, общий шанс около 6% раз в день</li><li>Суммируются только эти две скидки. Несколько кодов колеса на один заказ применить нельзя</li></ul>
     <button class="btn" data-wheel>Крутить колесо</button><button class="btn" data-open="https://t.me/${CONFIG.reviews}">Отзывы покупателей</button></div>
     <h2>Гайд</h2>
     <div class="box"><h3>Гайд по заказам из-за границы</h3>
@@ -372,6 +426,7 @@ function render0(){
   (kinds.length?`<div class="chips"><button class="chip ${kind==""?"on":""}" data-kind="">Все типы</button>${kinds.map(c=>`<button class="chip ${c==kind?"on":""}" data-kind="${esc(c)}">${esc(c)}</button>`).join("")}</div>`:""):"")+
   `<div class="grid" id="g" style="margin-top:6px"></div>`;
   fillGrid();
+  if(an){const g=$("#g");g.classList.add("anim");setTimeout(()=>g.classList.remove("anim"),1600)}
   $("#q").oninput=e=>{q=e.target.value;fillGrid()};
   $("#so").onchange=e=>{sort=e.target.value;fillGrid()};
 }
@@ -392,7 +447,7 @@ function openItem(id){
   <div class="det"><h2>${esc(i.title)}</h2>${sub?`<div class="sub">${esc(sub)}</div>`:""}<div class="pr">${money(i.price)}</div>
   <table>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("")}</table>
   <div class="sec">Описание</div><p class="ds">${esc(desc)}</p>
-  <div class="note"><b>−3% за отзыв</b> и <b>−5% из колеса</b> суммируются. Промокоды одноразовые, код колеса на один заказ можно применить только один.</div>
+  <div class="note"><b>−3% за отзыв</b> и <b>скидка из колеса</b> суммируются. Промокоды одноразовые, код колеса на один заказ можно применить только один.</div>
   ${hasM?`<div class="sec">Замеры, см</div>${sz.length>1?`<select id="szs" class="sel">${sz.map(s=>`<option>${esc(s)}</option>`).join("")}</select>`:""}<div id="mz">${mzHTML(i,sz[0])}</div>`:""}
   <div class="note">Отправляем СДЭК, Яндекс Доставкой, Авито Доставкой и Озон Доставкой. Оплата: полная предоплата.${sz.length>1?" Обмен на другой размер возможен, доставку туда и обратно оплачивает покупатель, поэтому выбирайте внимательно.":""}</div>
   ${sold(i)?'<p class="lead">Эта вещь уже продана.</p>':`<button class="btn p" id="wr">Написать продавцу</button>`}
@@ -402,7 +457,7 @@ function openItem(id){
   const w=$("#wr");if(w)w.onclick=()=>tgMsg("Привет. Заинтересовал этот товар: "+(i.post||i.title));
   $("#fv").onclick=()=>{toggleFav(i.id);$("#fv").textContent=favs.includes(i.id)?"Убрать из избранного":"В избранное"};
 }
-function toggleFav(id){favs=favs.includes(id)?favs.filter(x=>x!=id):[...favs,id];saveFavs();if($("#g"))fillGrid()}
+function toggleFav(id){favs=favs.includes(id)?favs.filter(x=>x!=id):[...favs,id];saveFavs();if($("#g"))fillGrid();const hb=document.querySelector('[data-fav="'+id+'"]');if(hb)hb.classList.add("pop")}
 function showM(){$("#m").classList.add("open");$("#m").scrollTop=0;document.body.style.overflow="hidden";try{tg.BackButton.show()}catch(e){}}
 function closeItem(){$("#m").classList.remove("open");document.body.style.overflow="";$("#cfw").innerHTML="";try{tg.BackButton.hide()}catch(e){}}
 
@@ -423,9 +478,13 @@ document.addEventListener("keydown",e=>{if(e.key=="Escape")closeItem()});
 document.addEventListener("change",e=>{if(e.target.id=="szs"&&cur)$("#mz").innerHTML=mzHTML(cur,e.target.value)});
 const IC={catalog:'<svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/></svg>',favs:'<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>',sold:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></svg>',info:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 11v5M12 8v.01"/></svg>'};
 $("#nav").innerHTML=[["catalog","Каталог"],["favs","Избранное"],["sold","Продано"],["info","Инфо"]].map(a=>`<button data-v="${a[0]}">${IC[a[0]]}${a[1]}</button>`).join("");
-$("#nav").onclick=e=>{const b=e.target.closest("button");if(b){view=b.dataset.v;closeItem();render();scrollTo(0,0)}};
-$("#snow").innerHTML=Array.from({length:30},()=>{const z=2+Math.random()*2.5;return `<i style="left:${Math.random()*100}%;width:${z}px;height:${z}px;animation-duration:${8+Math.random()*10}s;animation-delay:-${Math.random()*15}s"></i>`}).join("");
-load().then(render);
+$("#nav").onclick=e=>{const b=e.target.closest("button");if(b){view=b.dataset.v;animNext=true;closeItem();render();scrollTo(0,0)}};
+$("#snow").innerHTML=Array.from({length:22},()=>{const z=2+Math.random()*2.5;return `<i style="left:${Math.random()*100}%;width:${z}px;height:${z}px;animation-duration:${8+Math.random()*10}s;animation-delay:-${Math.random()*15}s"></i>`}).join("")+Array.from({length:9},()=>{const z=10+Math.random()*10;return `<b style="left:${Math.random()*100}%;font-size:${z}px;animation-duration:${14+Math.random()*12}s;animation-delay:-${Math.random()*20}s"><s style="animation-duration:${3+Math.random()*3}s">❄</s></b>`}).join("");
+let animNext=true;
+const t0=Date.now();
+function hideSplash(){const sp=$("#splash");if(!sp)return;sp.classList.add("out");setTimeout(()=>sp.remove(),700)}
+load().then(()=>{render();setTimeout(hideSplash,Math.max(0,1800-(Date.now()-t0)))});
+setTimeout(hideSplash,6000);
 </script>
 </body>
 </html>
